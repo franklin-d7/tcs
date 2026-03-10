@@ -1,0 +1,44 @@
+# ── Build output ─────────────────────────────────────────────────────────────
+build/
+.gradle/
+out/
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+.github/
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+
+# ── Secrets (never bake into the image) ──────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+var/
+*.log
+
+# ── Docker files (no need inside the image) ───────────────────────────────────
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ── Docs ──────────────────────────────────────────────────────────────────────
+*.md
+LICENCE
+qodana.yaml
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db

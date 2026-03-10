@@ -1,0 +1,101 @@
+<div class="page-container">
+  <h1 class="page-title">Clients</h1>
+
+  <div class="actions-bar">
+    <input type="text" class="search-input" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+      placeholder="Search..." />
+    <button class="btn btn--primary" (click)="openCreateForm()">New</button>
+  </div>
+
+  @if (showForm()) {
+  <div class="form-container">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Name</label>
+        <input [ngModel]="nameField()" (ngModelChange)="onNameChange($event)" [class.input--error]="nameError()"
+          placeholder="Letters only" />
+        @if (nameError()) {
+        <span class="field-error">{{ nameError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Gender</label>
+        <input [ngModel]="genderField()" (ngModelChange)="onGenderChange($event)" [class.input--error]="genderError()"
+          placeholder="Letters only" />
+        @if (genderError()) {
+        <span class="field-error">{{ genderError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" [ngModel]="ageField()" (ngModelChange)="ageField.set($event)"
+          [class.input--error]="ageError()" placeholder="1 – 120" min="1" max="120" />
+        @if (ageError()) {
+        <span class="field-error">{{ ageError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Address</label>
+        <input [ngModel]="addressField()" (ngModelChange)="addressField.set($event)"
+          [class.input--error]="addressError()" />
+        @if (addressError()) {
+        <span class="field-error">{{ addressError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Phone</label>
+        <input [ngModel]="phoneField()" (ngModelChange)="onPhoneChange($event)" [class.input--error]="phoneError()"
+          placeholder="Digits only" />
+        @if (phoneError()) {
+        <span class="field-error">{{ phoneError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [ngModel]="passwordField()" (ngModelChange)="passwordField.set($event)"
+          [class.input--error]="passwordError()" placeholder="Min 6 characters" />
+        @if (passwordError()) {
+        <span class="field-error">{{ passwordError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Active</label>
+        <input type="checkbox" [ngModel]="activeField()" (ngModelChange)="activeField.set($event)"
+          class="checkbox-sm" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn--primary" (click)="save()" [disabled]="!formValid()">Save</button>
+      <button class="btn btn--secondary btn--ml" (click)="showForm.set(false)">Cancel</button>
+    </div>
+  </div>
+  }
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th class="col--actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (client of filteredClients(); track client.clientId) {
+      <tr>
+        <td>{{ client.name }}</td>
+        <td>{{ client.phone }}</td>
+        <td>{{ client.active ? 'Active' : 'Inactive' }}</td>
+        <td>
+          <button class="btn btn--secondary btn--small btn--mr" (click)="edit(client)">Edit</button>
+          <button class="btn btn--danger btn--small" (click)="remove(client.clientId || '')">Delete</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td class="data-table__empty" colspan="4">No clients found</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

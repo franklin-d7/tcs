@@ -1,0 +1,32 @@
+package com.devsoftec.jaap.shared.infrastructure.bus.command;
+
+import org.springframework.context.ApplicationContext;
+
+import com.devsoftec.jaap.shared.domain.Service;
+import com.devsoftec.jaap.shared.domain.bus.command.*;
+
+@Service
+public final class InMemoryCommandBus implements CommandBus {
+
+	private final CommandHandlersInformation information;
+	private final ApplicationContext context;
+
+	public InMemoryCommandBus(CommandHandlersInformation information, ApplicationContext context) {
+		this.information = information;
+		this.context = context;
+	}
+
+	@Override
+	@SuppressWarnings("unchecked")
+	public void dispatch(Command command) throws CommandHandlerExecutionError {
+		try {
+			Class<? extends CommandHandler> commandHandlerClass = information.search(command.getClass());
+
+			CommandHandler<Command> handler = (CommandHandler<Command>) context.getBean(commandHandlerClass);
+
+			handler.handle(command);
+		} catch (Throwable error) {
+			throw new CommandHandlerExecutionError(error);
+		}
+	}
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.devsoftec.jaap.cuenta.cuenta.domain.Cuenta" table="cuentas">
+        <id name="numeroCuenta" column="numero_cuenta" type="string" length="50" access="field" />
+        <property name="tipoCuenta" column="tipo_cuenta" type="string" length="20" access="field"
+            not-null="true" />
+        <property name="saldoInicial" column="saldo_inicial" type="big_decimal" access="field"
+            not-null="true" />
+        <property name="estado" column="estado" type="boolean" access="field" not-null="true" />
+        <property name="clienteId" column="cliente_id" type="string" length="36" access="field"
+            not-null="true" />
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,190 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+#  Root docker-compose.yml  ─  Microservicios Bancarios & Frontend
+# ═══════════════════════════════════════════════════════════════════════════════
+
+services:
+  # ── Base de Datos: Clientes (MariaDB) ───────────────────────────────────────
+  db-clientes:
+    image: mariadb:10.7
+    container_name: tcs-db-clientes
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_CLIENTES_NAME}
+      MYSQL_USER: ${DB_CLIENTES_USER}
+      MYSQL_PASSWORD: ${DB_CLIENTES_PASSWORD}
+    volumes:
+      - db_clientes_data:/var/lib/mysql
+      - ./init-clientes.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "${DB_CLIENTES_PORT}:3306"
+    networks:
+      - tcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── Base de Datos: Cuentas (MariaDB) ────────────────────────────────────────
+  db-cuentas:
+    image: mariadb:10.7
+    container_name: tcs-db-cuentas
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_CUENTAS_NAME}
+      MYSQL_USER: ${DB_CUENTAS_USER}
+      MYSQL_PASSWORD: ${DB_CUENTAS_PASSWORD}
+    volumes:
+      - db_cuentas_data:/var/lib/mysql
+      - ./init-cuentas.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports:
+      - "${DB_CUENTAS_PORT}:3306"
+    networks:
+      - tcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── RabbitMQ (Event Bus) ───────────────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: tcs-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VHOST}
+    ports:
+      - "${RABBITMQ_PORT}:5672" # Protocolo AMQP (Servicios)
+      - "${RABBITMQ_MGMT_PORT}:15672" # UI Administrador Web
+    networks:
+      - tcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── Microservicio: Clientes ────────────────────────────────────────────────
+  ms-clientes:
+    build:
+      context: ./java-ddd-skeleton
+      dockerfile: ./microservicio-clientes/Dockerfile
+    image: tcs-ms-clientes:latest
+    container_name: tcs-ms-clientes
+    environment:
+      DATABASE_HOST: db-clientes # Nombre del contenedor docker de BD Clientes
+      DATABASE_PORT: 3306
+      DATABASE_NAME: ${DB_CLIENTES_NAME}
+      DATABASE_USER: ${DB_CLIENTES_USER}
+      DATABASE_PASSWORD: ${DB_CLIENTES_PASSWORD}
+      
+      RABBITMQ_HOST: rabbitmq # Nombre del contenedor docker de AMQP
+      RABBITMQ_PORT: 5672
+      RABBITMQ_LOGIN: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_MAX_RETRIES: ${RABBITMQ_MAX_RETRIES}
+      
+      DEBUG: ${APP_DEBUG}
+      
+      SERVER_PORT: 8081
+    ports:
+      - "${MS_CLIENTES_PORT}:8081"
+    depends_on:
+      db-clientes:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - tcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8081/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # ── Microservicio: Cuentas ─────────────────────────────────────────────────
+  ms-cuentas:
+    build:
+      context: ./java-ddd-skeleton
+      dockerfile: ./microservicio-cuentas/Dockerfile
+    image: tcs-ms-cuentas:latest
+    container_name: tcs-ms-cuentas
+    environment:
+      DATABASE_HOST: db-cuentas # Nombre del contenedor docker de BD Cuentas
+      DATABASE_PORT: 3306
+      DATABASE_NAME: ${DB_CUENTAS_NAME}
+      DATABASE_USER: ${DB_CUENTAS_USER}
+      DATABASE_PASSWORD: ${DB_CUENTAS_PASSWORD}
+      
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_LOGIN: ${RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      RABBITMQ_VHOST: ${RABBITMQ_VHOST}
+      RABBITMQ_EXCHANGE: ${RABBITMQ_EXCHANGE}
+      RABBITMQ_MAX_RETRIES: ${RABBITMQ_MAX_RETRIES}
+      
+      DEBUG: ${APP_DEBUG}
+      
+      SERVER_PORT: 8082
+      CLIENTES_SERVICE_URL: http://ms-clientes:8081
+    ports:
+      - "${MS_CUENTAS_PORT}:8082"
+    depends_on:
+      db-cuentas:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      ms-clientes:
+        condition: service_started
+    networks:
+      - tcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8082/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # ── Angular Frontend ───────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: tcs-frontend:latest
+    container_name: tcs-frontend
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      ms-clientes:
+        condition: service_healthy
+      ms-cuentas:
+        condition: service_healthy
+    networks:
+      - tcs-network
+    restart: unless-stopped
+
+# ── Redes ────────────────────────────────────────────────────────────────────
+networks:
+  tcs-network:
+    driver: bridge
+
+# ── Volúmenes ────────────────────────────────────────────────────────────────
+volumes:
+  db_clientes_data:
+    name: tcs-db-clientes-data
+  db_cuentas_data:
+    name: tcs-db-cuentas-data

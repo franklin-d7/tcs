@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Presentation: Clients page
+   ========================================================================== */
+
+.page-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-container {
+    margin-bottom: var(--spacing-xxl);
+}
+
+.form-actions {
+    margin-bottom: var(--spacing-md);
+}

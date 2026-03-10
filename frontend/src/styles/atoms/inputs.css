@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Atoms: Inputs — Input, select and form layout styles
+   ========================================================================== */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+  background: var(--color-white);
+  padding: var(--spacing-xl);
+  border: var(--border-width-thin) solid var(--color-border);
+
+  &:is(.form-grid--align-end) {
+    align-items: end;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+
+  label {
+    font-size: 0.85rem;
+    margin-bottom: var(--spacing-xxs);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  input,
+  select {
+    padding: var(--spacing-xs);
+    border: var(--border-width-thin) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+    outline: none;
+    transition: border-color 0.2s ease;
+
+    &:focus {
+      border-color: var(--color-border-focus);
+    }
+  }
+}
+
+/* ── Form layout helpers ───────────────────────────────────────────────── */
+
+.form-section {
+  margin-bottom: var(--spacing-xxl);
+}
+
+.checkbox-sm {
+  width: 20px;
+}
+
+/* ── Validation feedback ───────────────────────────────────────────────── */
+
+.field-error {
+  font-size: 0.75rem;
+  color: var(--color-text-danger);
+  margin-top: var(--spacing-xxs);
+}
+
+.input--error {
+  border-color: var(--color-text-danger) !important;
+
+  &:focus {
+    border-color: var(--color-text-danger) !important;
+  }
+}
+
+/* ── Search input ──────────────────────────────────────────────────────── */
+
+.search-input {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--border-radius-md);
+  width: 250px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &:focus {
+    border-color: var(--color-border-focus);
+  }
+}

@@ -1,0 +1,11 @@
+/* ==========================================================================
+   Atoms: Headings — Heading/title styles
+   ========================================================================== */
+
+.page-title {
+    font-family: var(--font-family-serif);
+    font-size: var(--font-size-h500);
+    font-weight: var(--font-weight-regular);
+    margin-bottom: var(--spacing-xl);
+    color: var(--color-text-heading);
+}

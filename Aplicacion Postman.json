@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "Aplicacion TCS – Microservicios Bancarios",
+    "description": "Colección Postman para los microservicios bancarios (DDD).\n\n- ms-clientes  → http://localhost:8081\n- ms-cuentas   → http://localhost:8082  (incluye Movimientos y Reportes)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Clientes  [puerto 8081]",
+      "item": [
+        {
+          "name": "Get All Clientes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8081/api/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cliente by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8081/api/clientes/c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes",
+                "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"id\": \"c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a10\",\n  \"nombre\": \"Jose Lema\",\n  \"genero\": \"Masculino\",\n  \"edad\": 30,\n  \"direccion\": \"Otavalo sn y principal\",\n  \"telefono\": \"098254785\",\n  \"contrasena\": \"1234\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/clientes",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"nombre\": \"Jose Lema Actualizado\",\n  \"genero\": \"Masculino\",\n  \"edad\": 31,\n  \"direccion\": \"Nueva Direccion 123\",\n  \"telefono\": \"099000001\",\n  \"contrasena\": \"nuevaPass\",\n  \"estado\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8081/api/clientes/c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes",
+                "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Cliente",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8081/api/clientes/c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "clientes",
+                "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cuentas  [puerto 8082]",
+      "item": [
+        {
+          "name": "Get All Cuentas",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Cuenta by NumeroCuenta",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas/478758",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas",
+                "478758"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Cuenta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"numeroCuenta\": \"999001\",\n  \"tipoCuenta\": \"Ahorro\",\n  \"saldoInicial\": 2000.00,\n  \"estado\": true,\n  \"clienteId\": \"c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Cuenta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"tipoCuenta\": \"Corriente\",\n  \"saldoInicial\": 1500.00,\n  \"estado\": true,\n  \"clienteId\": \"c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas/478758",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas",
+                "478758"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Cuenta",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "http://localhost:8082/api/cuentas/478758",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "cuentas",
+                "478758"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movimientos  [puerto 8082]",
+      "item": [
+        {
+          "name": "Get All Movimientos",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Movimiento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"numeroCuenta\": \"478758\",\n  \"valor\": \"-575\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8082/api/movimientos",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "movimientos"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes  [puerto 8082]",
+      "item": [
+        {
+          "name": "Get Reporte Estado de Cuenta",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:8082/api/reportes?clienteId=c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01&fechaInicio=2020-01-01T00:00:00Z&fechaFin=2026-01-01T00:00:00Z",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8082",
+              "path": [
+                "api",
+                "reportes"
+              ],
+              "query": [
+                {
+                  "key": "clienteId",
+                  "value": "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a01"
+                },
+                {
+                  "key": "fechaInicio",
+                  "value": "2020-01-01T00:00:00Z"
+                },
+                {
+                  "key": "fechaFin",
+                  "value": "2026-01-01T00:00:00Z"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

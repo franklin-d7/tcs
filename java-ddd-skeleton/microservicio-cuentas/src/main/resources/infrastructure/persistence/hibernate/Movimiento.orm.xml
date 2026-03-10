@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.devsoftec.jaap.cuenta.movimiento.domain.Movimiento" table="movimientos">
+        <id name="id" column="id" type="string" length="36" access="field" />
+        <property name="fecha" column="fecha" type="java.time.LocalDateTime" access="field"
+            not-null="true" />
+        <property name="tipoMovimiento" column="tipo_movimiento" type="string" length="20"
+            access="field"
+            not-null="true" />
+        <property name="valor" column="valor" type="big_decimal" access="field" not-null="true" />
+        <property name="saldo" column="saldo" type="big_decimal" access="field" not-null="true" />
+        <property name="numeroCuenta" column="numero_cuenta" type="string" length="50"
+            access="field"
+            not-null="true" />
+    </class>
+</hibernate-mapping>

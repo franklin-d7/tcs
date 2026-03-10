@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Presentation: Layout — App shell (sidebar + header + content area)
+   ========================================================================== */
+
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.top-header {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-white);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxs);
+    color: var(--color-brand);
+    font-weight: var(--font-weight-bold);
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.main-body {
+    display: flex;
+    flex: 1;
+    border-top: var(--border-width-thin) solid var(--color-border);
+}
+
+.sidebar {
+    width: 220px;
+    border-right: var(--border-width-thin) solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-white);
+}
+
+.sidebar-item {
+    padding: var(--spacing-lg) var(--spacing-xl);
+    border-bottom: var(--border-width-thin) solid var(--color-border);
+    text-decoration: none;
+    color: var(--color-text-primary);
+    font-size: 0.85rem;
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: var(--color-bg-hover);
+    }
+
+    &.active {
+        font-weight: var(--font-weight-semibold);
+        background-color: var(--color-bg-muted);
+    }
+}
+
+.content-area {
+    flex: 1;
+    padding: var(--spacing-section);
+    background-color: var(--color-white);
+}

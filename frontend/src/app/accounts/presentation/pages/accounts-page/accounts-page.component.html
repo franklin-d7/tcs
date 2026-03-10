@@ -1,0 +1,85 @@
+<div>
+  <h1 class="page-title">Accounts</h1>
+
+  <div class="actions-bar">
+    <input type="text" class="search-input" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+      placeholder="Search..." />
+    <button class="btn btn--primary" (click)="openCreateForm()">New</button>
+  </div>
+
+  @if (showForm()) {
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Number</label>
+        <input [ngModel]="accountNumberField()" (ngModelChange)="onAccountNumberChange($event)" [disabled]="isEditing()"
+          [class.input--error]="accountNumberError() && !isEditing()" placeholder="Alphanumeric only" />
+        @if (accountNumberError() && !isEditing()) {
+        <span class="field-error">{{ accountNumberError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Type</label>
+        <select [ngModel]="accountTypeField()" (ngModelChange)="accountTypeField.set($event)">
+          <option value="Ahorros">Savings</option>
+          <option value="Corriente">Checking</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Initial Balance</label>
+        <input type="number" [ngModel]="initialBalanceField()" (ngModelChange)="initialBalanceField.set($event)"
+          [disabled]="isEditing()" [class.input--error]="initialBalanceError() && !isEditing()" min="0"
+          placeholder="≥ 0" />
+        @if (initialBalanceError() && !isEditing()) {
+        <span class="field-error">{{ initialBalanceError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Client</label>
+        <select [ngModel]="clientIdField()" (ngModelChange)="clientIdField.set($event)" [disabled]="isEditing()"
+          [class.input--error]="clientIdError() && !isEditing()">
+          <option value="">— Select a client —</option>
+          @for (c of clients(); track c.clientId) {
+          <option [value]="c.clientId">{{ c.name }}</option>
+          }
+        </select>
+        @if (clientIdError() && !isEditing()) {
+        <span class="field-error">{{ clientIdError() }}</span>
+        }
+      </div>
+    </div>
+    <button class="btn btn--primary" (click)="save()" [disabled]="!formValid()">Save</button>
+    <button class="btn btn--secondary btn--ml" (click)="showForm.set(false)">Cancel</button>
+  </div>
+  }
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Number</th>
+        <th>Type</th>
+        <th>Balance</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (account of filteredAccounts(); track account.accountNumber) {
+      <tr>
+        <td>{{ account.accountNumber }}</td>
+        <td>{{ account.accountType }}</td>
+        <td>{{ account.initialBalance }}</td>
+        <td>{{ account.active ? 'Active' : 'Inactive' }}</td>
+        <td>
+          <button class="btn btn--secondary btn--small btn--mr" (click)="edit(account)">Edit</button>
+          <button class="btn btn--danger btn--small" (click)="remove(account.accountNumber || '')">Delete</button>
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td class="data-table__empty" colspan="5">No accounts found</td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

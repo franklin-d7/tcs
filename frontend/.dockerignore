@@ -1,0 +1,38 @@
+# ── Build output ─────────────────────────────────────────────────────────────
+dist/
+.angular/
+
+# ── Dependencies (reinstalled inside the image via npm ci) ───────────────────
+node_modules/
+
+# ── Git ───────────────────────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+
+# ── Secrets ───────────────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+
+# ── Logs / OS ─────────────────────────────────────────────────────────────────
+*.log
+.DS_Store
+Thumbs.db
+
+# ── Docker files ──────────────────────────────────────────────────────────────
+Dockerfile
+.dockerignore
+
+# ── Docs / tooling ────────────────────────────────────────────────────────────
+*.md
+generator_*.py
+
+# ── Test config (not needed at runtime) ──────────────────────────────────────
+jest.config.js
+tsconfig.spec.json
+src/__mocks__/

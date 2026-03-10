@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Design Tokens — CSS Custom Properties
+   Único origen de verdad para colores, espaciado, tipografía y bordes.
+   Equivalente a los settings/ de SCSS, ahora como :root nativo.
+   ========================================================================== */
+
+:root {
+  /* ── Colors ─────────────────────────────────────────────────────────── */
+  --color-brand: #2c3e50;
+
+  --color-cta-primary: #FFD700;
+  --color-cta-primary-hover: #F0C800;
+  --color-cta-secondary: #f3f4f6;
+  --color-cta-secondary-hover: #e5e7eb;
+  --color-cta-danger: #ef4444;
+
+  --color-bg-primary: #FFFFFF;
+  --color-bg-muted: #fafafa;
+  --color-bg-hover: #f9fafb;
+  --color-bg-error: #fef2f2;
+
+  --color-text-primary: #333333;
+  --color-text-heading: #1a1a1a;
+  --color-text-muted: #777777;
+  --color-text-secondary: #374151;
+  --color-text-on-primary: #1a1a1a;
+  --color-text-success: #16a34a;
+  --color-text-danger: #ef4444;
+
+  --color-border: #E5E7EB;
+  --color-border-focus: #999999;
+  --color-border-danger: #fecaca;
+
+  --color-white: #FFFFFF;
+
+  /* ── Spacing ─────────────────────────────────────────────────────────── */
+  --spacing-tiny: 0.25rem;
+  --spacing-xxs: 0.5rem;
+  --spacing-xs: 0.6rem;
+  --spacing-sm: 0.85rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.25rem;
+  --spacing-xl: 1.5rem;
+  --spacing-xxl: 2rem;
+  --spacing-xxxl: 3rem;
+  --spacing-section: 3rem;
+  --spacing-section-lg: 4rem;
+
+  /* ── Typography ──────────────────────────────────────────────────────── */
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+  --font-family-serif: 'Times New Roman', Times, serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-h100: 1rem;
+  --font-size-h200: 1.25rem;
+  --font-size-h300: 1.5rem;
+  --font-size-h400: 1.8rem;
+  --font-size-h500: 2.2rem;
+
+  /* ── Borders ─────────────────────────────────────────────────────────── */
+  --border-radius-sm: 2px;
+  --border-radius-md: 4px;
+  --border-radius-lg: 8px;
+  --border-radius-xl: 12px;
+  --border-radius-full: 9999px;
+
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+}

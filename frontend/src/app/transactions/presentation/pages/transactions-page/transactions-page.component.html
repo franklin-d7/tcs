@@ -1,0 +1,67 @@
+<div>
+  <h1 class="page-title">Transactions</h1>
+
+  <div class="actions-bar actions-bar--end">
+    <button class="btn btn--primary" (click)="openForm()">New Transaction</button>
+  </div>
+
+  @if (errorMessage()) {
+  <div class="error-msg">{{ errorMessage() }}</div>
+  }
+
+  @if (showForm()) {
+  <div class="form-section">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Account</label>
+        <select [ngModel]="accountNumberField()" (ngModelChange)="accountNumberField.set($event)"
+          [class.input--error]="accountNumberError()">
+          <option value="">— Select an account —</option>
+          @for (a of accounts(); track a.accountNumber) {
+          <option [value]="a.accountNumber">{{ a.accountNumber }}</option>
+          }
+        </select>
+        @if (accountNumberError()) {
+        <span class="field-error">{{ accountNumberError() }}</span>
+        }
+      </div>
+      <div class="form-group">
+        <label>Amount (positive = deposit, negative = withdrawal)</label>
+        <input type="number" [ngModel]="amountField()" (ngModelChange)="amountField.set($event)"
+          [class.input--error]="amountError()" placeholder="≠ 0" />
+        @if (amountError()) {
+        <span class="field-error">{{ amountError() }}</span>
+        }
+      </div>
+    </div>
+    <button class="btn btn--primary" (click)="save()" [disabled]="!formValid()">Submit</button>
+    <button class="btn btn--secondary btn--ml" (click)="showForm.set(false)">Cancel</button>
+  </div>
+  }
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Account</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (tx of transactions(); track tx.id) {
+      <tr>
+        <td>{{ tx.date | date: 'medium' }}</td>
+        <td>{{ tx.accountNumber }}</td>
+        <td>{{ tx.transactionType }}</td>
+        <td [style.color]="tx.amount < 0 ? 'red' : 'green'">{{ tx.amount }}</td>
+        <td>{{ tx.balance }}</td>
+      </tr>
+      } @empty {
+      <tr>
+        <td class="data-table__empty" colspan="5">No transactions found</td>
+      </tr>
+      }
+    </tbody>
+  </table>

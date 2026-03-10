@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Generic: Base — Base element styles (no classes)
+   ========================================================================== */
+
+body {
+    font-family: var(--font-family-sans);
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

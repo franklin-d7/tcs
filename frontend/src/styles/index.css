@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Main CSS Entry Point — ITCSS Architecture
+   Layers (ordered by specificity, low → high):
+     1. tokens   — CSS custom properties (:root)
+     2. generic  — Reset and base element styles
+     3. atoms    — Smallest reusable UI components
+   ========================================================================== */
+
+@import "./tokens.css";
+
+@import "./generic/reset.css";
+@import "./generic/base.css";
+
+@import "./atoms/headings.css";
+@import "./atoms/buttons.css";
+@import "./atoms/inputs.css";
+@import "./atoms/tables.css";
+
+/* ── Utility classes ───────────────────────────────────────────────────── */
+
+.actions-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xxl);
+
+    &:is(.actions-bar--end) {
+        justify-content: flex-end;
+    }
+}
+
+.error-msg {
+    color: var(--color-text-danger);
+    margin-bottom: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--color-bg-error);
+    border: var(--border-width-thin) solid var(--color-border-danger);
+    border-radius: var(--border-radius-md);
+}

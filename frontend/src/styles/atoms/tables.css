@@ -1,0 +1,41 @@
+/* ==========================================================================
+   Atoms: Tables — Data table styles
+   ========================================================================== */
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+        padding: var(--spacing-md);
+        border: var(--border-width-thin) solid var(--color-border);
+        text-align: left;
+        font-size: 0.9rem;
+    }
+
+    th {
+        background-color: var(--color-bg-muted);
+        color: var(--color-text-muted);
+        font-weight: var(--font-weight-medium);
+    }
+
+    tbody tr {
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: var(--color-bg-hover);
+        }
+    }
+
+    /* ── BEM elements (descendants) ── */
+    & .data-table__empty {
+        text-align: center;
+        color: var(--color-text-muted);
+        padding: var(--spacing-xxl);
+    }
+
+    & .col--actions {
+        width: 200px;
+    }
+}

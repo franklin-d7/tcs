@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Atoms: Buttons — Button component styles
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xs) var(--spacing-xxl);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--border-radius-md);
+  font-weight: var(--font-weight-semibold);
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* ── Variants ── */
+  &:is(.btn--primary) {
+    background-color: var(--color-cta-primary);
+    color: var(--color-text-on-primary);
+
+    &:hover {
+      background-color: var(--color-cta-primary-hover);
+    }
+  }
+
+  &:is(.btn--secondary) {
+    background-color: var(--color-cta-secondary);
+    color: var(--color-text-secondary);
+    border-color: var(--color-border);
+
+    &:hover {
+      background-color: var(--color-cta-secondary-hover);
+    }
+  }
+
+  &:is(.btn--danger) {
+    background-color: var(--color-cta-danger);
+    color: var(--color-white);
+
+    &:hover {
+      opacity: 0.9;
+    }
+  }
+
+  /* ── Size modifiers ── */
+  &:is(.btn--small) {
+    padding: 0.3rem 0.8rem;
+    font-size: 0.85rem;
+  }
+
+  /* ── Spacing modifiers ── */
+  &:is(.btn--ml) {
+    margin-left: var(--spacing-md);
+  }
+
+  &:is(.btn--mr) {
+    margin-right: var(--spacing-xxs);
+  }
+}
